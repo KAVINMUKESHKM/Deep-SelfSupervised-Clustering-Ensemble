@@ -1,15 +1,15 @@
 # Deep Self supervised clustering ensemble
 
-Implementation of **Deep Self supervised clustering ensemble (DSSCE)** as a flexible framework for combining multiple clustering outputs into a consensus partition. This project follows the methodology described in the IEEE TPAMI 2025 paper by Wei et al.
+Deep Self supervised clustering ensemble (DSSCE) is a flexible framework for combining multiple clustering outputs into a consensus partition. It is designed for robust ensembling across diverse base models and datasets.
 
 ## 🚀 Key Features
-- **GPU Acceleration**: Optimized tensor-based ensemble optimization.
-- **Deep Learning Integration**: Built-in support for ensembling DEC, IDEC, SDCN, and VaDE predictions.
-- **Metric Learning**: Automated latent space transformation to resolve rank bottlenecks.
+- **Ensemble Optimization**: Combines base clustering outputs into a single consensus solution.
+- **Model Flexibility**: Supports multiple clustering pipelines and feature sources.
+- **Metric Learning**: Learns a transformed representation to improve consensus quality.
 - **Portability**: Self-resolving path logic; works out-of-the-box in any environment.
 
 ## 📁 Project Structure
-- `run_scce_dl_ensemble.py`: Optimized GPU suite for large-scale ensembles (e.g., MNIST 70k).
+- `run_scce_dl_ensemble.py`: Ensemble runner for deep clustering outputs.
 - `run_complete_pipeline.py`: General-purpose CPU pipeline for smaller datasets.
 - `scce_clustering_optimization.py`: Core DSSCE algorithm implementation.
 - `BaseClusterings/`: Standardized container for base model predictions.
@@ -23,7 +23,6 @@ pip install -r requirements.txt
 ```
 
 ### Basic Run
-To run the ensemble pipeline:
 ```bash
 python run_scce_dl_ensemble.py --exclude-models KM
 ```
