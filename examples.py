@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Usage Examples for SCCE Pipeline
+Usage Examples for DSSCE Pipeline
 Demonstrates common workflows and how to use each module
 """
 
@@ -20,7 +20,7 @@ def example_1_minimal():
     print("="*70)
 
     from build_co_association import load_predictions, construct_co_association_matrix
-    from scce_clustering_optimization import SCCEOptimizer
+    from scce_clustering_optimization import DSSCEOptimizer
     import numpy as np
 
     # Load base clusterings
@@ -35,7 +35,7 @@ def example_1_minimal():
     n_samples, n_clusters = predictions.shape[1], int(np.max(predictions)) + 1
     X = np.random.randn(n_samples, 50)  # Placeholder features
 
-    optimizer = SCCEOptimizer(n_clusters=n_clusters)
+    optimizer = DSSCEOptimizer(n_clusters=n_clusters)
     optimizer.fit(X, predictions, S, verbose=True)
 
     # Get results
@@ -56,7 +56,7 @@ def example_2_with_features():
     from feature_preprocessing import load_and_preprocess
     from build_co_association import load_predictions
     from scipy.sparse import load_npz
-    from scce_clustering_optimization import SCCEOptimizer
+    from scce_clustering_optimization import DSSCEOptimizer
     import numpy as np
 
     # Load and preprocess features
@@ -79,7 +79,7 @@ def example_2_with_features():
 
     # Optimize
     n_clusters = int(np.max(predictions)) + 1
-    optimizer = SCCEOptimizer(n_clusters=n_clusters, alpha=0.1, beta=1.0)
+    optimizer = DSSCEOptimizer(n_clusters=n_clusters, alpha=0.1, beta=1.0)
     optimizer.fit(X, predictions, S)
 
     # Get latent representations
@@ -141,7 +141,7 @@ def example_4_evaluation():
 
     from evaluation_metrics import ClusteringEvaluator
     from build_co_association import load_predictions
-    from scce_clustering_optimization import SCCEOptimizer
+    from scce_clustering_optimization import DSSCEOptimizer
     from scipy.sparse import load_npz
     import numpy as np
 
@@ -151,7 +151,7 @@ def example_4_evaluation():
     X = np.random.randn(predictions.shape[1], 50)
     n_clusters = int(np.max(predictions)) + 1
 
-    optimizer = SCCEOptimizer(n_clusters=n_clusters)
+    optimizer = DSSCEOptimizer(n_clusters=n_clusters)
     optimizer.fit(X, predictions, S)
     labels = optimizer.predict()
 
@@ -231,12 +231,12 @@ def example_6_reuse_model():
     print("EXAMPLE 6: Reusing Trained Model")
     print("="*70)
 
-    from scce_clustering_optimization import SCCEOptimizer
+    from scce_clustering_optimization import DSSCEOptimizer
     import numpy as np
 
     # Train and save (first time)
     print("Training model...")
-    optimizer = SCCEOptimizer(n_clusters=5, alpha=0.1, beta=1.0)
+    optimizer = DSSCEOptimizer(n_clusters=5, alpha=0.1, beta=1.0)
     X_train = np.random.randn(100, 50)
     predictions = np.random.randint(0, 5, (3, 100))
     optimizer.fit(X_train, predictions, verbose=False)
@@ -244,7 +244,7 @@ def example_6_reuse_model():
 
     # Load and apply to new data
     print("\nLoading model for new data...")
-    new_optimizer = SCCEOptimizer(n_clusters=5)
+    new_optimizer = DSSCEOptimizer(n_clusters=5)
     new_optimizer.load_model("trained_model.json")
 
     # Apply to new samples
@@ -313,7 +313,7 @@ def example_8_compare_hyperparams():
     print("="*70)
 
     from evaluation_metrics import ClusteringEvaluator
-    from scce_clustering_optimization import SCCEOptimizer
+    from scce_clustering_optimization import DSSCEOptimizer
     from build_co_association import load_predictions
     from scipy.sparse import load_npz
     import numpy as np
@@ -337,7 +337,7 @@ def example_8_compare_hyperparams():
     for param in params:
         print(f"\nTesting alpha={param['alpha']}, beta={param['beta']}...")
 
-        optimizer = SCCEOptimizer(
+        optimizer = DSSCEOptimizer(
             n_clusters=n_clusters,
             alpha=param['alpha'],
             beta=param['beta']
@@ -391,7 +391,7 @@ def main():
             print(f"Unknown example: {example_num}")
             print(f"Available: {', '.join(example_map.keys())}")
     else:
-        print("\nSCCE Examples")
+        print("\nDSSCE Examples")
         print("-" * 70)
         print("Usage: python examples.py <example_number>")
         print("\nAvailable examples:")
@@ -408,3 +408,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

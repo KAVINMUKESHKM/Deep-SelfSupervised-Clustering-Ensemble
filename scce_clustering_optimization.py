@@ -6,9 +6,9 @@ from sklearn.metrics.pairwise import euclidean_distances
 from sklearn.cluster import KMeans
 import json
 
-class SCCEOptimizer:
+class DSSCEOptimizer:
     """
-    Self-Constrained Clustering Ensemble (SCCE) Optimizer
+    Deep Self supervised Clustering Ensemble (DSSCE) Optimizer
     Strictly implements Algorithm 1 from Wei et al., IEEE TPAMI 2025.
 
     Maintains T separate (U^(t), V^(t)) pairs for each base clustering,
@@ -284,7 +284,7 @@ class SCCEOptimizer:
 
     def fit(self, X, predictions, co_association_matrix=None, update_s_each_iteration=False, verbose=True):
         """
-        Fit SCCE model following Algorithm 1 from the paper.
+        Fit DSSCE model following Algorithm 1 from the paper.
 
         Parameters:
         -----------
@@ -305,7 +305,7 @@ class SCCEOptimizer:
 
         if verbose:
             print(f"\n{'='*70}")
-            print("SCCE OPTIMIZATION (Paper Algorithm 1)")
+            print("DSSCE OPTIMIZATION (Paper Algorithm 1)")
             print(f"{'='*70}")
             print(f"Configurations: T={T} base clusterings, k={self.n_clusters} clusters")
             print(f"Parameters: alpha={self.alpha}, beta={self.beta}")
@@ -573,7 +573,7 @@ class SCCEOptimizer:
 
 
 def main():
-    """Example: Run SCCE optimization on synthetic data."""
+    """Example: Run DSSCE optimization on synthetic data."""
 
     co_assoc_path = os.path.join("BaseClusterings", "co_association_matrix.npz")
 
@@ -606,8 +606,8 @@ def main():
 
     predictions = np.array(predictions_list)
 
-    # Run SCCE
-    optimizer = SCCEOptimizer(
+    # Run DSSCE
+    optimizer = DSSCEOptimizer(
         n_clusters=n_clusters,
         n_base_clusterings=T,
         alpha=0.1,
@@ -623,8 +623,12 @@ def main():
     print(f"\nFinal ensemble cluster distribution: {np.bincount(labels)}")
 
     # Save model
-    model_path = os.path.join("BaseClusterings", "scce_model.json")
+    model_path = os.path.join("BaseClusterings", "dssce_model.json")
     optimizer.save_model(model_path)
+
+
+# Backward compatibility alias for existing imports.
+SCCEOptimizer = DSSCEOptimizer
 
 
 if __name__ == "__main__":

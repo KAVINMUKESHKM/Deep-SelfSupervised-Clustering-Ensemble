@@ -1,6 +1,6 @@
-# SCCE Deep Clustering Ensemble
+# Deep Self supervised clustering ensemble
 
-Implementation of **Self-Constrained Clustering Ensemble (SCCE)** for high-dimensional and deep clustering scenarios. This project follows the methodology described in the IEEE TPAMI 2025 paper by Wei et al.
+Implementation of **Deep Self supervised clustering ensemble (DSSCE)** as a flexible framework for combining multiple clustering outputs into a consensus partition. This project follows the methodology described in the IEEE TPAMI 2025 paper by Wei et al.
 
 ## 🚀 Key Features
 - **GPU Acceleration**: Optimized tensor-based ensemble optimization.
@@ -11,7 +11,7 @@ Implementation of **Self-Constrained Clustering Ensemble (SCCE)** for high-dimen
 ## 📁 Project Structure
 - `run_scce_dl_ensemble.py`: Optimized GPU suite for large-scale ensembles (e.g., MNIST 70k).
 - `run_complete_pipeline.py`: General-purpose CPU pipeline for smaller datasets.
-- `scce_clustering_optimization.py`: Core algorithm implementation.
+- `scce_clustering_optimization.py`: Core DSSCE algorithm implementation.
 - `BaseClusterings/`: Standardized container for base model predictions.
 - `USAGE_GUIDE.md`: Comprehensive guide for all scripts and parameters.
 
@@ -23,7 +23,7 @@ pip install -r requirements.txt
 ```
 
 ### Basic Run
-To run the specialized 70k MNIST ensemble:
+To run the ensemble pipeline:
 ```bash
 python run_scce_dl_ensemble.py --exclude-models KM
 ```

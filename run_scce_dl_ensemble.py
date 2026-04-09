@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-SCCE Deep Learning Ensemble Pipeline
+DSSCE Deep Learning Ensemble Pipeline
 =====================================
 Paper: Wei et al., "Self-Constrained Clustering Ensemble", IEEE TPAMI 2025
-Future Enhancement (Section V): Extending SCCE to deep clustering ensembles.
+Future Enhancement (Section V): Extending DSSCE to deep clustering ensembles.
 
 Algorithm overview (Algorithm 1, paper):
   Input:  features X, base clusterings {DEC, IDEC, SDCN, VaDE}, hyper-params alpha, beta
@@ -40,7 +40,7 @@ from sklearn.preprocessing import StandardScaler, normalize
 
 warnings.filterwarnings("ignore")
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-print(f"  [SCCE] Using device: {DEVICE}")
+print(f"  [DSSCE] Using device: {DEVICE}")
 
 # ------------------------------------------------------------------
 #  METRIC HELPERS
@@ -73,12 +73,12 @@ def align(pred, ref, k):
 
 
 # ------------------------------------------------------------------
-#  FAST SCCE  (factored S @ U)
+#  FAST DSSCE  (factored S @ U)
 # ------------------------------------------------------------------
 
-class FastSCCE:
+class FastDSSCE:
     """
-    SCCE with O(n k T) S @ U via H-factor decomposition.
+    DSSCE with O(n k T) S @ U via H-factor decomposition.
     Strictly follows Algorithm 1 of Wei et al. TPAMI 2025.
     """
 
@@ -174,7 +174,7 @@ class FastSCCE:
         self._U0 = [U.clone() for U in self.U_list]
         prev_obj = float('inf')
 
-        print(f"  [SCCE] Starting GPU iterations (max={self.max_iter}) ...")
+        print(f"  [DSSCE] Starting GPU iterations (max={self.max_iter}) ...")
         for it in range(self.max_iter):
             self.L  = self._optL(X_t)
             XL_curr = X_t @ self.L
@@ -249,7 +249,7 @@ def preprocess(X_raw, pca_dim):
 
 def main():
     ap = argparse.ArgumentParser(
-        description="SCCE Deep Learning Ensemble — Wei et al. IEEE TPAMI 2025"
+        description="DSSCE Deep Learning Ensemble — Wei et al. IEEE TPAMI 2025"
     )
     ap.add_argument(
         "--base-dir",
@@ -266,9 +266,9 @@ def main():
     ap.add_argument("--phase1-n",  type=int, default=2000,
                     help="Subsample size for Phase-1 coarse grid")
     ap.add_argument("--phase1-iter", type=int, default=20,
-                    help="Max SCCE iterations in Phase 1")
+                    help="Max DSSCE iterations in Phase 1")
     ap.add_argument("--phase2-iter", type=int, default=80,
-                    help="Max SCCE iterations in Phase 2 (full dataset)")
+                    help="Max DSSCE iterations in Phase 2 (full dataset)")
     ap.add_argument("--top-k", type=int, default=5,
                     help="Top-k configs from Phase 1 to validate in Phase 2")
     ap.add_argument("--fast-grid", action="store_true",
@@ -288,7 +288,7 @@ def main():
     os.makedirs(OD, exist_ok=True)
 
     print("=" * 68)
-    print("  SCCE DL ENSEMBLE  -  Wei et al. IEEE TPAMI 2025")
+    print("  DSSCE DL ENSEMBLE  -  Wei et al. IEEE TPAMI 2025")
     print("  (Future Enhancement: Deep Clustering Ensemble)")
     print("=" * 68)
 
@@ -426,7 +426,7 @@ def main():
                       end=" ", flush=True)
                 try:
                     t0  = time.time()
-                    mdl = FastSCCE(K, alpha, beta, args.phase1_iter, 0.01)
+                    mdl = FastDSSCE(K, alpha, beta, args.phase1_iter, 0.01)
                     mdl.fit(Xs, pa1, ws)
 
                     best_acc, best_strat, best_labs = 0.0, "", None
@@ -514,7 +514,7 @@ def main():
         t0 = time.time()
 
         try:
-            mdl = FastSCCE(K, alpha, beta, args.phase2_iter, 0.01)
+            mdl = FastDSSCE(K, alpha, beta, args.phase2_iter, 0.01)
             mdl.fit(Xf, pa_full, ws)
 
             for strat in ("stable", "best_refined"):
@@ -536,16 +536,16 @@ def main():
     if best_full_labels is not None:
         # Standard unified format: model, true_labels, predicted_labels
         ensemble_out = {
-            "model": "SCCE_Ensemble",
+            "model": "DSSCE_Ensemble",
             "true_labels": y_full.tolist(),
             "predicted_labels": best_full_labels.tolist()
         }
-        out_path = os.path.join(OD, "unified_SCCE_Ensemble.json")
+        out_path = os.path.join(OD, "unified_DSSCE_Ensemble.json")
         with open(out_path, "w") as f:
             json.dump(ensemble_out, f)
         print(f"  Ensemble result -> {out_path}")
 
-        lp = os.path.join(OD, "scce_dl_ensemble_labels.npy")
+        lp = os.path.join(OD, "dssce_dl_ensemble_labels.npy")
         np.save(lp, best_full_labels)
         print(f"  Labels -> {lp}")
 
@@ -553,7 +553,7 @@ def main():
     final_acc = best_p2.get("ACC", best_iacc)
 
     report = {
-        "pipeline": "SCCE DL Ensemble (Paper Future Enhancement)",
+        "pipeline": "DSSCE DL Ensemble (Paper Future Enhancement)",
         "test_mode": getattr(args, "test_mode_1k", False),
         "paper":    "Wei et al., Self-Constrained Clustering Ensemble, IEEE TPAMI 2025",
         "individual_baselines": {m: {"ACC": ind_acc[m]} for m in ORDER},
@@ -575,7 +575,7 @@ def main():
         "quality_weights": {m: float(w_softmax[i]/w_softmax.sum())
                             for i, m in enumerate(ORDER)},
     }
-    rp = os.path.join(OD, "scce_dl_ensemble_report.json")
+    rp = os.path.join(OD, "dssce_dl_ensemble_report.json")
     with open(rp, "w") as f:
         json.dump(report, f, indent=2)
     print(f"  Report -> {rp}")
@@ -588,12 +588,16 @@ def main():
         star_txt = " <- best individual" if m == best_ind else ""
         print(f"  {m:5s}: ACC={ind_acc[m]:.4f}{star_txt}")
     print(f"  {'-'*40}")
-    print(f"  SCCE ensemble: ACC={final_acc:.6f}")
+    print(f"  DSSCE ensemble: ACC={final_acc:.6f}")
     print(f"  Improvement  : {final_acc - best_iacc:+.6f}")
     if final_acc > best_iacc:
-        print(f"\n   SCCE BEATS the best individual model!  ")
+        print(f"\n   DSSCE BEATS the best individual model!  ")
     else:
-        print(f"\n  SCCE did not beat best individual.")
+        print(f"\n  DSSCE did not beat best individual.")
+
+
+    # Backward compatibility alias for existing references.
+    FastSCCE = FastDSSCE
     print(f"{'='*68}\n")
 
 

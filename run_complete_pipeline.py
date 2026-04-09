@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Complete End-to-End SCCE Pipeline
+Complete End-to-End DSSCE Pipeline
 Integrates: feature loading, parameter tuning, optimization, and evaluation
 """
 
@@ -20,7 +20,7 @@ if _SCRIPT_DIR not in sys.path:
     sys.path.insert(0, _SCRIPT_DIR)
 
 from build_co_association import load_predictions, construct_co_association_matrix
-from scce_clustering_optimization import SCCEOptimizer
+from scce_clustering_optimization import DSSCEOptimizer
 from parameter_tuning import ParameterTuner
 from evaluation_metrics import ClusteringEvaluator
 from feature_preprocessing import load_and_preprocess
@@ -33,7 +33,7 @@ def run_complete_pipeline(feature_path=None, n_clusters=None,
                          alpha=0.1, beta=1.0, pca_dim=100,
                          selection_strategy="stable", strict_paper=False, verbose=True):
     """
-    Run complete SCCE pipeline with all stages.
+    Run complete DSSCE pipeline with all stages.
 
     Parameters:
     -----------
@@ -58,9 +58,9 @@ def run_complete_pipeline(feature_path=None, n_clusters=None,
     pca_dim : int
         PCA dimensionality used during preprocessing
     selection_strategy : str
-        Final label selection strategy passed to SCCEOptimizer.predict()
+        Final label selection strategy passed to DSSCEOptimizer.predict()
     strict_paper : bool
-        If True, recompute S each iteration to match paper-style SCCE updates
+        If True, recompute S each iteration to match paper-style DSSCE updates
     verbose : bool
         Print progress
 
@@ -81,7 +81,7 @@ def run_complete_pipeline(feature_path=None, n_clusters=None,
 
     if verbose:
         print("\n" + "=" * 70)
-        print("COMPLETE SCCE PIPELINE")
+        print("COMPLETE DSSCE PIPELINE")
         print("=" * 70)
 
     # =========================================================================
@@ -198,11 +198,11 @@ def run_complete_pipeline(feature_path=None, n_clusters=None,
     # Stage 4: Model Optimization
     # =========================================================================
     if verbose:
-        print("\n[STAGE 4] SCCE Optimization")
+        print("\n[STAGE 4] DSSCE Optimization")
         print("-" * 70)
 
     if optimizer is None:
-        optimizer = SCCEOptimizer(
+        optimizer = DSSCEOptimizer(
             n_clusters=n_clusters,
             n_base_clusterings=n_base_clusterings,
             alpha=alpha,
@@ -278,7 +278,7 @@ def run_complete_pipeline(feature_path=None, n_clusters=None,
     os.makedirs(base_dir, exist_ok=True)
 
     # Save model
-    model_path = os.path.join(base_dir, "scce_model.json")
+    model_path = os.path.join(base_dir, "dssce_model.json")
     optimizer.save_model(model_path)
 
     # Save latent representations
@@ -292,11 +292,11 @@ def run_complete_pipeline(feature_path=None, n_clusters=None,
 
     # --- Unified output (same schema as unified_DCN.json etc.) ---
     unified_out = {
-        "model": "SCCE_Pipeline",
+        "model": "DSSCE_Pipeline",
         "true_labels":       ground_truth.tolist() if ground_truth is not None else [],
         "predicted_labels":  final_labels.tolist()
     }
-    unified_path = os.path.join(output_dir, "unified_SCCE_Pipeline.json")
+    unified_path = os.path.join(output_dir, "unified_DSSCE_Pipeline.json")
     with open(unified_path, 'w') as f:
         json.dump(unified_out, f)
     if verbose:
@@ -368,7 +368,7 @@ def run_complete_pipeline(feature_path=None, n_clusters=None,
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Complete SCCE Clustering Pipeline",
+        description="Complete DSSCE Clustering Pipeline",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:

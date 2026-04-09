@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Parameter Tuning Module for SCCE
+Parameter Tuning Module for DSSCE
 Implements grid search with cross-validation for optimal hyperparameters
 """
 
@@ -8,14 +8,14 @@ import numpy as np
 import json
 import os
 from itertools import product
-from scce_clustering_optimization import SCCEOptimizer
+from scce_clustering_optimization import DSSCEOptimizer
 from sklearn.metrics import silhouette_score, davies_bouldin_score, calinski_harabasz_score
 from sklearn.metrics.pairwise import pairwise_distances
 
 
 class ParameterTuner:
     """
-    Automatic parameter tuning for SCCE using grid search + validation metrics.
+    Automatic parameter tuning for DSSCE using grid search + validation metrics.
     """
 
     def __init__(self, X, predictions, co_association_matrix, n_clusters, n_base_clusterings=None,
@@ -36,7 +36,7 @@ class ParameterTuner:
         n_base_clusterings : int, optional
             Number of base clusterings (auto-detect if None)
         selection_strategy : str
-            Final label selection strategy passed to SCCEOptimizer.predict()
+            Final label selection strategy passed to DSSCEOptimizer.predict()
         """
         self.X = X
         self.predictions = predictions
@@ -121,7 +121,7 @@ class ParameterTuner:
 
             try:
                 # Train model
-                optimizer = SCCEOptimizer(
+                optimizer = DSSCEOptimizer(
                     n_clusters=self.n_clusters,
                     n_base_clusterings=self.n_base_clusterings,
                     alpha=alpha,
@@ -240,9 +240,9 @@ class ParameterTuner:
             plt.show()
 
 
-def tune_scce_parameters(X, predictions, co_association_matrix, n_clusters,
-                         base_dir="BaseClusterings", verbose=True,
-                         selection_strategy="stable"):
+def tune_dssce_parameters(X, predictions, co_association_matrix, n_clusters,
+                          base_dir="BaseClusterings", verbose=True,
+                          selection_strategy="stable"):
     """
     Convenience function to run full parameter tuning.
 
@@ -294,8 +294,12 @@ if __name__ == "__main__":
         co_assoc = construct_co_association_matrix(predictions)
 
     # Run tuning
-    best_params, best_optimizer, tuner = tune_scce_parameters(
+    best_params, best_optimizer, tuner = tune_dssce_parameters(
         X, predictions, co_assoc, n_clusters, base_dir, verbose=True
     )
 
     print(f"\nBest parameters: {best_params}")
+
+
+# Backward compatibility alias for existing callers.
+tune_scce_parameters = tune_dssce_parameters

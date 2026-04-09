@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Comprehensive Evaluation Metrics for SCCE
+Comprehensive Evaluation Metrics for DSSCE
 Includes clustering quality metrics and comparison with base clusterings
 """
 
@@ -314,8 +314,8 @@ class ClusteringEvaluator:
         print("\n" + "=" * 60)
 
 
-def evaluate_scce_results(X, final_labels, base_predictions, true_labels=None,
-                         output_dir="BaseClusterings"):
+def evaluate_dssce_results(X, final_labels, base_predictions, true_labels=None,
+                           output_dir="BaseClusterings"):
     """
     Convenience function to run full evaluation.
     """
@@ -334,6 +334,10 @@ def evaluate_scce_results(X, final_labels, base_predictions, true_labels=None,
     evaluator.generate_report(X, final_labels, true_labels, base_predictions, report_path)
 
     return summary, evaluator
+
+
+# Backward compatibility alias for existing callers.
+evaluate_scce_results = evaluate_dssce_results
 
 
 if __name__ == "__main__":

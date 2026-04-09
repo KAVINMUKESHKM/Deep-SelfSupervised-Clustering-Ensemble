@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Feature Loading and Preprocessing Module for SCCE
+Feature Loading and Preprocessing Module for DSSCE
 Handles various data formats and preprocessing pipelines
 """
 
