@@ -1,0 +1,6 @@
+{
+  "best_method": "best_weighted_aligned",
+  "best_acc": 0.9507428571428571,
+  "best_ari": 0.895344267714116,
+  "best_nmi": 0.8865809303630823
+}

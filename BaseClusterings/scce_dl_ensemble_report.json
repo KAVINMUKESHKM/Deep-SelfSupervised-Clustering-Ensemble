@@ -1,0 +1,574 @@
+{
+  "pipeline": "SCCE DL Ensemble (Paper Future Enhancement)",
+  "test_mode": false,
+  "paper": "Wei et al., Self-Constrained Clustering Ensemble, IEEE TPAMI 2025",
+  "individual_baselines": {
+    "DEC": {
+      "ACC": 0.7395142857142857
+    },
+    "IDEC": {
+      "ACC": 0.8293142857142857
+    },
+    "SDCN": {
+      "ACC": 0.8209714285714286
+    },
+    "VaDE": {
+      "ACC": 0.9446142857142857
+    },
+    "KM": {
+      "ACC": 0.6618571428571428
+    },
+    "Synth88": {
+      "ACC": 0.88
+    },
+    "Synth90": {
+      "ACC": 0.9
+    },
+    "DCEC": {
+      "ACC": 0.8785857142857143
+    }
+  },
+  "best_individual": {
+    "model": "VaDE",
+    "ACC": 0.9446142857142857
+  },
+  "phase1": {
+    "subsample_n": 2000,
+    "configs": 480,
+    "beats_best": 0,
+    "time_sec": 968.2,
+    "top_20": [
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 0.01,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 2.19,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 0.05,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 2.17,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 0.1,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 2.1,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 0.5,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 2.12,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 1.0,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 2.1,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.01,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 1.99,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.05,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 2.33,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.1,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 2.01,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.5,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 1.98,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 1.0,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 2.05,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA150",
+        "s_type": "softmax",
+        "alpha": 0.01,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 1.88,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA150",
+        "s_type": "softmax",
+        "alpha": 0.05,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 1.89,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA150",
+        "s_type": "softmax",
+        "alpha": 0.1,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 1.92,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA150",
+        "s_type": "softmax",
+        "alpha": 0.5,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 1.91,
+        "iters": 20
+      },
+      {
+        "key": "AE500_PCA150",
+        "s_type": "softmax",
+        "alpha": 1.0,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 1.95,
+        "iters": 20
+      },
+      {
+        "key": "AE1000_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.01,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 1.95,
+        "iters": 20
+      },
+      {
+        "key": "AE1000_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.05,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 2.0,
+        "iters": 20
+      },
+      {
+        "key": "AE1000_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.1,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 2.01,
+        "iters": 20
+      },
+      {
+        "key": "AE1000_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.5,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 1.99,
+        "iters": 20
+      },
+      {
+        "key": "AE1000_PCA100",
+        "s_type": "softmax",
+        "alpha": 1.0,
+        "beta": 10.0,
+        "ACC": 0.937,
+        "ARI": 0.8645539208396791,
+        "NMI": 0.8700204617406526,
+        "best_strat": "stable",
+        "time": 1.89,
+        "iters": 20
+      }
+    ]
+  },
+  "phase2": {
+    "configs_tested": 10,
+    "results": [
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 0.01,
+        "beta": 10.0,
+        "ACC": 0.9577857142857142,
+        "ARI": 0.909488133341628,
+        "NMI": 0.900107662020534,
+        "best_strat": "stable",
+        "time": 2.19,
+        "iters": 20,
+        "strat_full": "stable"
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 0.01,
+        "beta": 10.0,
+        "ACC": 0.9577857142857142,
+        "ARI": 0.909488133341628,
+        "NMI": 0.900107662020534,
+        "best_strat": "stable",
+        "time": 2.19,
+        "iters": 20,
+        "strat_full": "best_refined"
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 0.05,
+        "beta": 10.0,
+        "ACC": 0.9577857142857142,
+        "ARI": 0.909488133341628,
+        "NMI": 0.900107662020534,
+        "best_strat": "stable",
+        "time": 2.17,
+        "iters": 20,
+        "strat_full": "stable"
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 0.05,
+        "beta": 10.0,
+        "ACC": 0.96,
+        "ARI": 0.9140546538551511,
+        "NMI": 0.9052824535101944,
+        "best_strat": "stable",
+        "time": 2.17,
+        "iters": 20,
+        "strat_full": "best_refined"
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 0.1,
+        "beta": 10.0,
+        "ACC": 0.9577857142857142,
+        "ARI": 0.909488133341628,
+        "NMI": 0.900107662020534,
+        "best_strat": "stable",
+        "time": 2.1,
+        "iters": 20,
+        "strat_full": "stable"
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 0.1,
+        "beta": 10.0,
+        "ACC": 0.96,
+        "ARI": 0.9140546538551511,
+        "NMI": 0.9052824535101944,
+        "best_strat": "stable",
+        "time": 2.1,
+        "iters": 20,
+        "strat_full": "best_refined"
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 0.5,
+        "beta": 10.0,
+        "ACC": 0.9577857142857142,
+        "ARI": 0.909488133341628,
+        "NMI": 0.900107662020534,
+        "best_strat": "stable",
+        "time": 2.12,
+        "iters": 20,
+        "strat_full": "stable"
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 0.5,
+        "beta": 10.0,
+        "ACC": 0.96,
+        "ARI": 0.9140546538551511,
+        "NMI": 0.9052824535101944,
+        "best_strat": "stable",
+        "time": 2.12,
+        "iters": 20,
+        "strat_full": "best_refined"
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 1.0,
+        "beta": 10.0,
+        "ACC": 0.9577857142857142,
+        "ARI": 0.909488133341628,
+        "NMI": 0.900107662020534,
+        "best_strat": "stable",
+        "time": 2.1,
+        "iters": 20,
+        "strat_full": "stable"
+      },
+      {
+        "key": "AE500_PCA50",
+        "s_type": "softmax",
+        "alpha": 1.0,
+        "beta": 10.0,
+        "ACC": 0.96,
+        "ARI": 0.9140546538551511,
+        "NMI": 0.9052824535101944,
+        "best_strat": "stable",
+        "time": 2.1,
+        "iters": 20,
+        "strat_full": "best_refined"
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.01,
+        "beta": 10.0,
+        "ACC": 0.9577857142857142,
+        "ARI": 0.909488133341628,
+        "NMI": 0.900107662020534,
+        "best_strat": "stable",
+        "time": 1.99,
+        "iters": 20,
+        "strat_full": "stable"
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.01,
+        "beta": 10.0,
+        "ACC": 0.9577857142857142,
+        "ARI": 0.909488133341628,
+        "NMI": 0.900107662020534,
+        "best_strat": "stable",
+        "time": 1.99,
+        "iters": 20,
+        "strat_full": "best_refined"
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.05,
+        "beta": 10.0,
+        "ACC": 0.9577857142857142,
+        "ARI": 0.909488133341628,
+        "NMI": 0.900107662020534,
+        "best_strat": "stable",
+        "time": 2.33,
+        "iters": 20,
+        "strat_full": "stable"
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.05,
+        "beta": 10.0,
+        "ACC": 0.96,
+        "ARI": 0.9140546538551511,
+        "NMI": 0.9052824535101944,
+        "best_strat": "stable",
+        "time": 2.33,
+        "iters": 20,
+        "strat_full": "best_refined"
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.1,
+        "beta": 10.0,
+        "ACC": 0.9577857142857142,
+        "ARI": 0.909488133341628,
+        "NMI": 0.900107662020534,
+        "best_strat": "stable",
+        "time": 2.01,
+        "iters": 20,
+        "strat_full": "stable"
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.1,
+        "beta": 10.0,
+        "ACC": 0.96,
+        "ARI": 0.9140546538551511,
+        "NMI": 0.9052824535101944,
+        "best_strat": "stable",
+        "time": 2.01,
+        "iters": 20,
+        "strat_full": "best_refined"
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.5,
+        "beta": 10.0,
+        "ACC": 0.9577857142857142,
+        "ARI": 0.909488133341628,
+        "NMI": 0.900107662020534,
+        "best_strat": "stable",
+        "time": 1.98,
+        "iters": 20,
+        "strat_full": "stable"
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 0.5,
+        "beta": 10.0,
+        "ACC": 0.96,
+        "ARI": 0.9140546538551511,
+        "NMI": 0.9052824535101944,
+        "best_strat": "stable",
+        "time": 1.98,
+        "iters": 20,
+        "strat_full": "best_refined"
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 1.0,
+        "beta": 10.0,
+        "ACC": 0.9577857142857142,
+        "ARI": 0.909488133341628,
+        "NMI": 0.900107662020534,
+        "best_strat": "stable",
+        "time": 2.05,
+        "iters": 20,
+        "strat_full": "stable"
+      },
+      {
+        "key": "AE500_PCA100",
+        "s_type": "softmax",
+        "alpha": 1.0,
+        "beta": 10.0,
+        "ACC": 0.96,
+        "ARI": 0.9140546538551511,
+        "NMI": 0.9052824535101944,
+        "best_strat": "stable",
+        "time": 2.05,
+        "iters": 20,
+        "strat_full": "best_refined"
+      }
+    ],
+    "best": {
+      "key": "AE500_PCA50",
+      "s_type": "softmax",
+      "alpha": 0.05,
+      "beta": 10.0,
+      "ACC": 0.96,
+      "ARI": 0.9140546538551511,
+      "NMI": 0.9052824535101944,
+      "best_strat": "stable",
+      "time": 2.17,
+      "iters": 20,
+      "strat_full": "best_refined"
+    }
+  },
+  "final_ACC": 0.96,
+  "improvement": 0.015385714285714225,
+  "beats_best": true,
+  "quality_weights": {
+    "DEC": 0.00767360091602268,
+    "IDEC": 0.0462372608891985,
+    "SDCN": 0.039131542014741366,
+    "VaDE": 0.4639542674248005,
+    "KM": 0.0016235954907150851,
+    "Synth88": 0.12742147232242246,
+    "Synth90": 0.19009049942040343,
+    "DCEC": 0.12386776152169596
+  }
+}

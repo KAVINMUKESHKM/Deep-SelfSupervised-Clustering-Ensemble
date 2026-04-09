@@ -1,0 +1,55 @@
+# Environments
+.venv/
+env/
+venv/
+ENV/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.tox/
+.coverage
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+
+# Execution Results
+output/
+BaseClusterings/evaluation_report.json
+BaseClusterings/scce_model.json
+BaseClusterings/latent_representations.npy
+BaseClusterings/final_cluster_assignments.json
+BaseClusterings/parameter_tuning_results.json
+BaseClusterings/parameter_tuning_plot.png
+BaseClusterings/co_association_matrix.npz
+
+# Large Binary Data (Ignored to keep repo small)
+*.npy
+*.npz
+*.ubyte
+*.gz
+# Data & Documentation
+data/
+docs/
+output/
+*.pdf
+*.txt
+*.md
+!README.md
+
+# Exception: Keep the unified predictions (small but essential)
+!BaseClusterings/unified_*.json
+
+# IDE Settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS related
+.DS_Store
+Thumbs.db
